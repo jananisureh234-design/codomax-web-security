@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SecureWatch | Security Log Analyzer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#0b1220;color:#e5edf8}header{padding:24px 6%;background:#111c30;border-bottom:1px solid #24344f;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}h1{margin:0;font-size:25px}header p{color:#94a9c8;margin:8px 0 0}.tag{background:#163c36;color:#8ce4c4;padding:8px 12px;border-radius:20px;font-size:13px}.wrap{max-width:1100px;margin:30px auto;padding:0 18px}.intro{color:#a9bbd3;line-height:1.6}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin:24px 0}.card{background:#142037;border:1px solid #24344f;border-radius:14px;padding:20px}.card small{color:#9aafca}.num{font-size:30px;font-weight:bold;margin-top:10px}.panel{background:#142037;border:1px solid #24344f;border-radius:14px;padding:20px;margin:18px 0}button{border:0;border-radius:9px;background:#27c49a;color:#06241c;font-weight:bold;padding:12px 16px;cursor:pointer}button:hover{filter:brightness(1.1)}.secondary{background:#22324c;color:#e5edf8}table{width:100%;border-collapse:collapse;margin-top:14px}th,td{text-align:left;padding:12px;border-bottom:1px solid #293a55;font-size:14px}th{color:#9ab0ce} .severity{padding:5px 9px;border-radius:12px;font-size:12px;font-weight:bold}.High{background:#492b32;color:#ffb5bd}.Medium{background:#4a3b24;color:#ffd28c}.Low{background:#1c3d3a;color:#9be4cf}.recommend{color:#a9bbd3;font-size:14px;line-height:1.6}.foot{color:#758ba9;font-size:12px;text-align:center;padding:22px}.bar{height:8px;background:#22324c;border-radius:5px;overflow:hidden}.bar span{display:block;height:100%;width:68%;background:#27c49a}@media(max-width:600px){header{align-items:flex-start}table{min-width:600px}.scroll{overflow:auto}}
+</style></head>
+<body>
+<header><div><h1>🛡️ SecureWatch</h1><p>Security Log Analyzer · Demo dashboard</p></div><span class="tag">SIMULATED DATA · SAFE DEMO</span></header>
+<main class="wrap"><p class="intro">A simple defensive-security dashboard that reviews fictional event records, highlights unusual patterns, and suggests basic security hygiene actions.</p>
+<div class="cards"><div class="card"><small>Events reviewed</small><div class="num" id="events">8</div></div><div class="card"><small>Alerts flagged</small><div class="num" id="alerts">4</div></div><div class="card"><small>High severity</small><div class="num" id="high">2</div></div><div class="card"><small>Review status</small><div class="num" style="font-size:22px;color:#8ce4c4">Complete</div></div></div>
+<div class="panel"><h2>Demo event log</h2><p class="recommend">Click Analyze Demo Logs to review the fictional events and refresh the alert summary.</p><button onclick="analyze()">Analyze Demo Logs</button> <button class="secondary" onclick="resetLogs()">Reset</button><div class="scroll"><table><thead><tr><th>Time</th><th>Event</th><th>Source (fictional)</th><th>Severity</th><th>Assessment</th></tr></thead><tbody id="rows"></tbody></table></div></div>
+<div class="panel"><h2>Security recommendations</h2><ul class="recommend"><li>Use multi-factor authentication for accounts.</li><li>Review unusual authentication events through approved procedures.</li><li>Keep systems and software updated.</li><li>Limit account privileges to the minimum necessary.</li><li>Preserve logs and follow your organization's incident response plan.</li></ul><h3>Alert summary</h3><div class="bar"><span></span></div><p class="recommend">Demo dashboard progress indicator (illustrative only; not a real security score).</p></div>
+<div class="foot">SecureWatch student capstone · All event data is fictional and intended for demonstration.</div></main>
+<script>
+const events=[
+ {time:'09:14',event:'Repeated failed sign-in attempts',source:'192.0.2.10',severity:'High',assessment:'Review account activity'},
+ {time:'09:18',event:'Successful sign-in after failures',source:'192.0.2.10',severity:'High',assessment:'Verify user identity'},
+ {time:'09:30',event:'Software update completed',source:'HOST-DEMO-01',severity:'Low',assessment:'Routine activity'},
+ {time:'09:42',event:'New device sign-in notice',source:'192.0.2.25',severity:'Medium',assessment:'Confirm device is expected'},
+ {time:'10:02',event:'Password reset request',source:'USER-DEMO-02',severity:'Medium',assessment:'Confirm request'},
+ {time:'10:11',event:'Firewall policy reviewed',source:'NET-DEMO-01',severity:'Low',assessment:'Routine activity'},
+ {time:'10:25',event:'Antivirus scan completed',source:'HOST-DEMO-02',severity:'Low',assessment:'Routine activity'},
+ {time:'10:44',event:'Unusual access denied event',source:'APP-DEMO-01',severity:'High',assessment:'Review permissions'}];
+function render(list){document.getElementById('rows').innerHTML=list.map(e=>`<tr><td>${e.time}</td><td>${e.event}</td><td>${e.source}</td><td><span class="severity ${e.severity}">${e.severity}</span></td><td>${e.assessment}</td></tr>`).join('')}
+function analyze(){render(events);document.getElementById('events').textContent=events.length;document.getElementById('alerts').textContent=events.filter(e=>e.severity!=='Low').length;document.getElementById('high').textContent=events.filter(e=>e.severity==='High').length}
+function resetLogs(){render(events);analyze()}analyze();
+</script></body></html>
